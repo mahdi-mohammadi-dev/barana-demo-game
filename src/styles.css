@@ -1,0 +1,11 @@
+@import "../node_modules/@fontsource/vazirmatn/400.css";
+@import "../node_modules/@fontsource/vazirmatn/500.css";
+@import "../node_modules/@fontsource/vazirmatn/600.css";
+@import "../node_modules/@fontsource/vazirmatn/700.css";
+@import "../node_modules/@fontsource/vazirmatn/800.css";
+@import "../node_modules/@fontsource/vazirmatn/900.css";
+@import "../node_modules/@fortawesome/fontawesome-free/css/all.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

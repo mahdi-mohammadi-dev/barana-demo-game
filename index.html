@@ -4,14 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>فارما کچ ۳D | چالش رویداد داروسازی</title>
-    <!-- فونت وزیرمتن برای نمایش زیبای متون فارسی -->
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- Font Awesome برای آیکون‌ها -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" href="assets/files/vazirmatn-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/app.min.css">
+    <script src="assets/three.min.js"></script>
 
     <style>
         * {
@@ -407,6 +402,26 @@
         let spawnTimer = 0;
         let secondAccumulator = 0;
         let shakeIntensity = 0;
+        let jarResetTimeout = null;
+
+        // منابع مشترک افکت ذرات؛ به‌جای ساخت هندسه و متریال جدید در هر برخورد.
+        const particleGeometry = new THREE.SphereGeometry(0.08, 8, 8);
+        const particleMaterials = new Map();
+
+        function disposeObject(object) {
+            object.traverse(child => {
+                if (child.geometry) child.geometry.dispose();
+                if (child.material) {
+                    const materials = Array.isArray(child.material) ? child.material : [child.material];
+                    materials.forEach(material => material.dispose());
+                }
+            });
+        }
+
+        function removeAndDispose(parent, object) {
+            parent.remove(object);
+            disposeObject(object);
+        }
 
         // کنترل‌های ورودی
         const keys = { left: false, right: false };
@@ -454,7 +469,8 @@
                 powerPreference: 'high-performance'
             });
             renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            // سقف 1.5 فشار GPU و گرمای دستگاه را در اجرای طولانی کم می‌کند.
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
             renderer.toneMappingExposure = 1.15;
 
@@ -839,7 +855,9 @@
 
             // اگر ظرف پر شد، پک دارو بسته‌بندی و ارسال می‌شود و امتیاز ویژه می‌دهد
             if (jarCollectedCount >= JAR_CAPACITY) {
-                setTimeout(() => {
+                clearTimeout(jarResetTimeout);
+                jarResetTimeout = setTimeout(() => {
+                    jarResetTimeout = null;
                     if (gameState === STATE.PLAYING) {
                         completeAndResetJar();
                     }
@@ -859,7 +877,7 @@
 
             // تخلیه قرص‌های داخل ظرف
             collectedPillsInJar.forEach(p => {
-                jarGroup.remove(p.mesh);
+                removeAndDispose(jarGroup, p.mesh);
             });
             collectedPillsInJar = [];
             jarCollectedCount = 0;
@@ -871,11 +889,17 @@
          * ایجاد ذرات انفجاری کوچک هنگام گرفتن قرص ویژه یا برخورد آلاینده
          */
         function createBurstParticles(worldX, worldY, colorHex, count = 14) {
-            const geo = new THREE.SphereGeometry(0.08, 8, 8);
-            const mat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 1 });
+            if (!particleMaterials.has(colorHex)) {
+                particleMaterials.set(colorHex, new THREE.MeshBasicMaterial({
+                    color: colorHex,
+                    transparent: true,
+                    opacity: 1
+                }));
+            }
+            const material = particleMaterials.get(colorHex);
 
             for (let i = 0; i < count; i++) {
-                const mesh = new THREE.Mesh(geo, mat.clone());
+                const mesh = new THREE.Mesh(particleGeometry, material.clone());
                 mesh.position.set(worldX, worldY, 0.4);
                 const angle = Math.random() * Math.PI * 2;
                 const speed = 2.5 + Math.random() * 4.5;
@@ -971,6 +995,8 @@
          */
         function startGame() {
             audio.init();
+            clearTimeout(jarResetTimeout);
+            jarResetTimeout = null;
 
             // بازنشانی متغیرهای بازی
             score = 0;
@@ -986,13 +1012,16 @@
             currentJarX = 0;
 
             // پاکسازی آیتم‌های قبلی صحنه
-            fallingItems.forEach(item => scene.remove(item.mesh));
+            fallingItems.forEach(item => removeAndDispose(scene, item.mesh));
             fallingItems = [];
 
-            collectedPillsInJar.forEach(p => jarGroup.remove(p.mesh));
+            collectedPillsInJar.forEach(p => removeAndDispose(jarGroup, p.mesh));
             collectedPillsInJar = [];
 
-            particles.forEach(pt => scene.remove(pt.mesh));
+            particles.forEach(pt => {
+                scene.remove(pt.mesh);
+                pt.mesh.material.dispose();
+            });
             particles = [];
 
             jarGroup.position.set(0, -4.1, 0);
@@ -1010,6 +1039,8 @@
 
         function endGame(reason = 'time') {
             gameState = STATE.GAMEOVER;
+            clearTimeout(jarResetTimeout);
+            jarResetTimeout = null;
             hudEl.classList.add('hidden');
 
             const titleEl = document.getElementById('gameover-title');
@@ -1193,7 +1224,7 @@
 
                         if (item.isHazard) {
                             // برخورد قطره آلاینده
-                            scene.remove(item.mesh);
+                            removeAndDispose(scene, item.mesh);
                             audio.playHazard();
                             lives--;
                             combo = 0;
@@ -1234,7 +1265,7 @@
 
                     // حذف آیتم‌هایی که از پایین صفحه خارج می‌شوند
                     if (item.mesh.position.y < -7.5) {
-                        scene.remove(item.mesh);
+                        removeAndDispose(scene, item.mesh);
                         fallingItems.splice(i, 1);
                         // اگر قرص معمولی از دست برود کمبو صفر می‌شود
                         if (!item.isHazard && combo > 0) {
@@ -1277,6 +1308,7 @@
                 pt.life -= dt * 2.2;
                 if (pt.life <= 0) {
                     scene.remove(pt.mesh);
+                    pt.mesh.material.dispose();
                     particles.splice(i, 1);
                     continue;
                 }
