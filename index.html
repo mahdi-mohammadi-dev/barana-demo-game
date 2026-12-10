@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>فارما کچ ۳D | چالش رویداد داروسازی</title>
+    <title>چالش جمع‌آوری دارو | بازی دقت و سرعت</title>
     <link rel="preload" href="assets/files/vazirmatn-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/app.min.css">
     <script src="assets/three.min.js"></script>
@@ -92,14 +92,14 @@
                     <i class="fa-solid fa-capsules text-white text-lg"></i>
                 </div>
                 <div>
-                    <div class="text-xs text-sky-200/80 font-medium">امتیاز فرمولاسیون</div>
+                    <div class="text-xs text-sky-200/80 font-medium">امتیاز</div>
                     <div id="score-display" class="text-xl sm:text-2xl font-black text-white tracking-wide">0</div>
                 </div>
             </div>
 
             <!-- نشانگر کمبو -->
             <div id="combo-badge" class="hidden bg-amber-500/20 border border-amber-400/50 rounded-xl px-3 py-1 text-center transition-all duration-200">
-                <div class="text-[10px] text-amber-300 font-bold">کمبو</div>
+                <div class="text-[10px] text-amber-300 font-bold">زنجیره</div>
                 <div id="combo-display" class="text-sm sm:text-base font-black text-amber-400">x2</div>
             </div>
         </div>
@@ -107,7 +107,7 @@
         <!-- پنل ظرفیت ظرف (تخلیه و ارسال بسته) -->
         <div class="glass-panel rounded-2xl px-4 py-2.5 hidden md:flex flex-col items-center min-w-[200px]">
             <div class="flex justify-between w-full text-xs mb-1.5">
-                <span class="text-teal-200 font-medium"><i class="fa-solid fa-prescription-bottle-medical ml-1"></i>ظرفیت پک دارو</span>
+                <span class="text-teal-200 font-medium"><i class="fa-solid fa-prescription-bottle-medical ml-1"></i>ظرفیت محفظه</span>
                 <span id="jar-count-text" class="font-bold text-teal-300">0 / 25</span>
             </div>
             <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden border border-slate-700">
@@ -118,7 +118,7 @@
         <!-- پنل جان‌ها، تایمر و صدا -->
         <div class="glass-panel rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 flex items-center gap-3 sm:gap-4 pointer-events-auto">
             <!-- جان‌ها -->
-            <div class="flex items-center gap-1.5" id="lives-container" title="سلامت نمونه">
+            <div class="flex items-center gap-1.5" id="lives-container" title="فرصت‌های باقی‌مانده">
                 <i class="fa-solid fa-heart text-rose-500 text-lg sm:text-xl drop-shadow"></i>
                 <i class="fa-solid fa-heart text-rose-500 text-lg sm:text-xl drop-shadow"></i>
                 <i class="fa-solid fa-heart text-rose-500 text-lg sm:text-xl drop-shadow"></i>
@@ -148,14 +148,14 @@
 
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-bold mb-4 animate-float">
                 <i class="fa-solid fa-flask-vial"></i>
-                <span>ویژه رویداد تخصصی داروسازی و نوآوری</span>
+                <span>چالش دقت و سرعت</span>
             </div>
 
             <h1 class="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-l from-sky-300 via-white to-teal-300 mb-3">
-                فارما کچ ۳D
+                چالش جمع‌آوری دارو
             </h1>
             <p class="text-sky-100/80 text-sm sm:text-base leading-relaxed mb-6">
-                ظرف داروی استریل را با حرکت به چپ و راست کنترل کنید، کپسول‌ها و قرص‌های باکیفیت را جمع‌آوری کرده و از ورود آلاینده‌ها جلوگیری نمایید!
+                محفظه را به چپ و راست حرکت دهید، داروهای سالم را جمع کنید و مراقب ذرات آلوده باشید. هرچه داروهای بیشتری را پشت سر هم بگیرید، امتیاز بیشتری می‌گیرید.
             </p>
 
             <!-- راهنمای آیتم‌ها -->
@@ -164,7 +164,7 @@
                     <span class="w-8 h-8 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center text-base">
                         <i class="fa-solid fa-pills"></i>
                     </span>
-                    <span class="font-bold text-white">قرص و کپسول</span>
+                    <span class="font-bold text-white">داروی سالم</span>
                     <span class="text-teal-400 font-semibold">+۱۰ امتیاز</span>
                 </div>
 
@@ -172,16 +172,16 @@
                     <span class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center text-base">
                         <i class="fa-solid fa-star"></i>
                     </span>
-                    <span class="font-bold text-amber-300">کپسول طلایی</span>
-                    <span class="text-amber-400 font-semibold">+۵۰ امتیاز ویژه</span>
+                    <span class="font-bold text-amber-300">کپسول ویژه</span>
+                    <span class="text-amber-400 font-semibold">حداقل ۵۰ امتیاز</span>
                 </div>
 
                 <div class="bg-slate-900/60 border border-rose-500/30 rounded-2xl p-3 flex flex-col items-center gap-1.5">
                     <span class="w-8 h-8 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center text-base">
                         <i class="fa-solid fa-biohazard"></i>
                     </span>
-                    <span class="font-bold text-rose-300">قطره آلاینده</span>
-                    <span class="text-rose-400 font-semibold">-۱ جان نمونه</span>
+                    <span class="font-bold text-rose-300">ذره آلوده</span>
+                    <span class="text-rose-400 font-semibold">یک فرصت کمتر</span>
                 </div>
             </div>
 
@@ -194,7 +194,7 @@
 
             <button id="start-btn" class="btn-pharma w-full py-4 rounded-2xl text-white font-black text-lg tracking-wide cursor-pointer flex items-center justify-center gap-2.5">
                 <i class="fa-solid fa-play"></i>
-                <span>شروع خط تولید و بازی</span>
+                <span>شروع بازی</span>
             </button>
         </div>
     </div>
@@ -206,8 +206,8 @@
                 <i class="fa-solid fa-award"></i>
             </div>
 
-            <h2 id="gameover-title" class="text-2xl sm:text-3xl font-black text-white mb-1">پایان شیفت تولید!</h2>
-            <p id="gameover-subtitle" class="text-sm text-sky-200/80 mb-5">عملکرد شما در کنترل کیفیت داروها ثبت شد</p>
+            <h2 id="gameover-title" class="text-2xl sm:text-3xl font-black text-white mb-1">پایان بازی</h2>
+            <p id="gameover-subtitle" class="text-sm text-sky-200/80 mb-5">نتیجه این دور را اینجا می‌بینید</p>
 
             <!-- آمار نهایی -->
             <div class="grid grid-cols-3 gap-2.5 bg-slate-900/70 border border-sky-400/20 rounded-2xl p-4 mb-5">
@@ -216,11 +216,11 @@
                     <div id="final-score" class="text-xl sm:text-2xl font-black text-teal-300 mt-0.5">0</div>
                 </div>
                 <div class="border-x border-slate-700/80">
-                    <div class="text-[11px] text-sky-300/80">داروی جمع‌شده</div>
+                    <div class="text-[11px] text-sky-300/80">داروهای جمع‌شده</div>
                     <div id="final-pills" class="text-xl sm:text-2xl font-black text-white mt-0.5">0</div>
                 </div>
                 <div>
-                    <div class="text-[11px] text-sky-300/80">بیشترین کمبو</div>
+                    <div class="text-[11px] text-sky-300/80">بهترین زنجیره</div>
                     <div id="final-combo" class="text-xl sm:text-2xl font-black text-amber-400 mt-0.5">x1</div>
                 </div>
             </div>
@@ -228,7 +228,7 @@
             <!-- جدول برترین رکوردهای محلی رویداد -->
             <div class="bg-slate-900/50 border border-slate-700/60 rounded-2xl p-3.5 mb-6 text-right">
                 <div class="text-xs font-bold text-sky-300 mb-2 flex items-center justify-between">
-                    <span><i class="fa-solid fa-trophy text-amber-400 ml-1.5"></i>برترین رکوردهای این غرفه</span>
+                    <span><i class="fa-solid fa-trophy text-amber-400 ml-1.5"></i>بهترین امتیازهای امروز</span>
                     <span class="text-[10px] text-slate-400">Top 3</span>
                 </div>
                 <div id="leaderboard-list" class="space-y-1.5 text-xs">
@@ -238,7 +238,7 @@
 
             <button id="restart-btn" class="btn-pharma w-full py-3.5 rounded-2xl text-white font-black text-base cursor-pointer flex items-center justify-center gap-2">
                 <i class="fa-solid fa-rotate-right"></i>
-                <span>شروع مجدد چالش</span>
+                <span>دوباره بازی کن</span>
             </button>
         </div>
     </div>
@@ -872,7 +872,7 @@
             audio.playPackComplete();
             score += 100;
             updateHUD();
-            showFloatingText('پک کامل شد! +۱۰۰', jarGroup.position.x, -1.8, '#2dd4bf');
+            showFloatingText('محفظه کامل شد! +۱۰۰', jarGroup.position.x, -1.8, '#2dd4bf');
             createBurstParticles(jarGroup.position.x, -2.6, 0x2dd4bf, 22);
 
             // تخلیه قرص‌های داخل ظرف
@@ -1048,13 +1048,13 @@
             const iconBox = document.getElementById('gameover-icon');
 
             if (reason === 'lives') {
-                titleEl.textContent = 'آلودگی نمونه دارویی!';
-                subEl.textContent = 'مراقب قطرات آلاینده در خط تولید باشید';
+                titleEl.textContent = 'فرصت‌ها تمام شد!';
+                subEl.textContent = 'برای امتیاز بهتر، از ذرات آلوده دوری کنید';
                 iconBox.className = 'w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center text-3xl text-white shadow-xl';
                 iconBox.innerHTML = '<i class="fa-solid fa-biohazard"></i>';
             } else {
-                titleEl.textContent = 'پایان موفق شیفت تولید!';
-                subEl.textContent = 'عملکرد شما در رویداد داروسازی ثبت شد';
+                titleEl.textContent = 'زمان به پایان رسید!';
+                subEl.textContent = 'امتیاز شما با موفقیت ثبت شد';
                 iconBox.className = 'w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-teal-400 to-sky-500 flex items-center justify-center text-3xl text-white shadow-xl';
                 iconBox.innerHTML = '<i class="fa-solid fa-award"></i>';
             }
@@ -1103,7 +1103,7 @@
                 <div class="flex items-center justify-between bg-slate-800/60 px-3 py-1.5 rounded-xl">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-medal ${medals[idx] || 'text-sky-400'}"></i>
-                        <span class="text-slate-200 font-medium">شرکت‌کننده #${idx + 1}</span>
+                        <span class="text-slate-200 font-medium">بازیکن شماره ${idx + 1}</span>
                         <span class="text-[10px] text-slate-400">(${entry.date})</span>
                     </div>
                     <span class="font-black text-teal-300">${entry.score.toLocaleString('fa-IR')} امتیاز</span>
@@ -1230,7 +1230,7 @@
                             combo = 0;
                             shakeIntensity = 0.42;
                             createBurstParticles(item.mesh.position.x, mouthY, 0xf43f5e, 18);
-                            showFloatingText('آلودگی! -۱ جان', item.mesh.position.x, mouthY + 0.5, '#fb7185');
+                            showFloatingText('ذره آلوده! یک فرصت کمتر', item.mesh.position.x, mouthY + 0.5, '#fb7185');
                             updateHUD();
 
                             if (lives <= 0) {
@@ -1249,7 +1249,7 @@
                                 const pts = 50 + (combo * 5);
                                 score += pts;
                                 createBurstParticles(item.mesh.position.x, mouthY, 0xfbbf24, 16);
-                                showFloatingText(`+${pts} طلایی!`, item.mesh.position.x, mouthY + 0.5, '#fbbf24');
+                                showFloatingText(`کپسول ویژه! +${pts}`, item.mesh.position.x, mouthY + 0.5, '#fbbf24');
                             } else {
                                 audio.playCatch(combo);
                                 const pts = 10 + Math.min(combo * 2, 20);
